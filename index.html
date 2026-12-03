@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16"><title>LYRIX SYNC AI</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<main class="app">
+<header><div class="brand"><div class="logo">♪</div><div><b>LYRIX <i>SYNC AI</i></b><small>AUTO LISTENING • WORD TIMING</small></div></div><span class="chip">AI POWERED</span></header>
+<section class="hero"><div class="eyebrow">YOUR SONG. AUTOMATIC LYRICS.</div><h1>Dengar musiknya.<br><span>Lihat kata-katanya.</span></h1><p>Pilih lagu dari perangkat. AI mencoba mengenali vokal, lalu menampilkan kata satu per satu mengikuti timestamp audio.</p></section>
+<section class="grid">
+<div class="panel">
+<div class="section-title"><span>01</span> PILIH LAGU</div>
+<label class="drop" for="audioFile"><strong>＋ Pilih file musik</strong><small>MP3, WAV, M4A, OGG, FLAC • Maks. 25 MB</small><input id="audioFile" type="file" accept="audio/*"></label>
+<div id="filename" class="filename">Belum ada file dipilih</div>
+<div class="row"><button id="analyze" class="primary" disabled>✦ ANALISIS LIRIK DENGAN AI</button></div>
+<p class="hint">Audio dikirim ke server AI untuk transkripsi. Gunakan lagu yang kamu punya hak atau izin untuk proses.</p>
+<div class="divider"></div>
+<div class="section-title"><span>02</span> PEMUTAR MUSIK</div>
+<div class="track" id="track">Belum ada lagu</div>
+<audio id="audio" controls></audio>
+<div class="row"><button id="play" class="secondary" disabled>▶ PUTAR</button><button id="restart" class="secondary" disabled>↺ ULANG</button></div>
+<div class="progress"><span id="now">00:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="total">00:00</span></div>
+</div>
+<div class="panel visual">
+<div class="section-title"><span>03</span> AI LISTENING</div>
+<div class="orb-wrap"><div class="orb" id="orb"><div>♫</div></div></div>
+<div class="state" id="state">MENUNGGU AUDIO</div>
+<div class="meter"><i id="meterFill"></i></div>
+<div class="detail" id="detail">Pilih lagu, lalu jalankan analisis AI.</div>
+<div class="disclaimer">Transkripsi lagu bernyanyi bisa kurang akurat dibanding percakapan karena instrumen, efek vokal, dan musik latar.</div>
+</div>
+</section>
+<section class="panel lyrics">
+<div class="lyric-head"><div class="section-title"><span>04</span> LIVE WORD-BY-WORD LYRICS</div><span id="lyricState" class="chip">BELUM ADA LIRIK</span></div>
+<div class="stage" id="stage"><div class="empty">♪<b>Lirik otomatis tampil di sini</b><small>Analisis lagu untuk memulai.</small></div></div>
+<div class="lyric-foot"><span>TYPEWRITER • WORD TIMESTAMPS</span><span>LOCAL PLAYBACK</span></div>
+</section>
+<footer>LYRIX SYNC AI • Audio lokal diputar di browser. Transkripsi diproses melalui Worker milikmu.</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
